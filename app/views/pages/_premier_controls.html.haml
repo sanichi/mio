@@ -1,0 +1,10 @@
+.d-flex.align-items-center.gap-2.justify-content-center
+  %button.btn.btn-outline-secondary.btn-sm.btn-tiny{"data-action" => "premier#first", "data-premier-target" => "firstBtn"}= t("pages.premier.buttons.first")
+  %button.btn.btn-outline-secondary.btn-sm.btn-tiny{"data-action" => "premier#back5", "data-premier-target" => "back5Btn"}= t("pages.premier.buttons.back5")
+  %button.btn.btn-outline-secondary.btn-sm.btn-tiny{"data-action" => "premier#back1", "data-premier-target" => "back1Btn"}= t("pages.premier.buttons.back1")
+  -# Home button only if season not complete
+  - unless season_complete
+    %button.btn.btn-outline-primary.btn-sm.btn-tiny{"data-action" => "premier#home", "data-premier-target" => "homeBtn"}= t("pages.premier.buttons.today")
+  %button.btn.btn-outline-secondary.btn-sm.btn-tiny{"data-action" => "premier#forward1", "data-premier-target" => "forward1Btn"}= t("pages.premier.buttons.forward1")
+  %button.btn.btn-outline-secondary.btn-sm.btn-tiny{"data-action" => "premier#forward5", "data-premier-target" => "forward5Btn"}= t("pages.premier.buttons.forward5")
+  %button.btn.btn-outline-secondary.btn-sm.btn-tiny{"data-action" => "premier#last", "data-premier-target" => "lastBtn"}= t("pages.premier.buttons.last")

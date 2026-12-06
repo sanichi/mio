@@ -84,18 +84,16 @@ export default class extends Controller {
     const atLast = start === 28
     const atHome = start === this.homeValue
 
-    // Disable buttons at boundaries
-    this.firstBtnTarget.disabled = atFirst
-    this.back5BtnTarget.disabled = atFirst
-    this.back1BtnTarget.disabled = atFirst
+    // Both control sets (top and bottom) share the same targets
+    this.firstBtnTargets.forEach(b => b.disabled = atFirst)
+    this.back5BtnTargets.forEach(b => b.disabled = atFirst)
+    this.back1BtnTargets.forEach(b => b.disabled = atFirst)
 
-    this.forward1BtnTarget.disabled = atLast
-    this.forward5BtnTarget.disabled = atLast
-    this.lastBtnTarget.disabled = atLast
+    this.forward1BtnTargets.forEach(b => b.disabled = atLast)
+    this.forward5BtnTargets.forEach(b => b.disabled = atLast)
+    this.lastBtnTargets.forEach(b => b.disabled = atLast)
 
-    // Home button only exists if season not complete
-    if (this.hasHomeBtnTarget) {
-      this.homeBtnTarget.disabled = atHome
-    }
+    // Home button only exists if season not complete (targets list is empty otherwise)
+    this.homeBtnTargets.forEach(b => b.disabled = atHome)
   }
 }
