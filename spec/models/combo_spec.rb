@@ -184,6 +184,28 @@ describe Wk::Combo do
       end
     end
 
+    context "invalid data" do
+      let(:good) { ["一つ一つ", "one by one"] }
+      let(:bad)  { ["一つ", "x" * (Wk::Combo::MAX_COMBO + 1)] }
+
+      it "no existing combos" do
+        vocab0.merge([good, bad], count)
+        expect(count[:additions]).to eq 1
+        expect(count[:failures]).to eq 1
+        expect(vocab0.reload.combos_count).to eq 1
+        expect(vocab0.combos.count).to eq 1
+      end
+
+      it "existing combos" do
+        vocab1.merge(vocab1.combo_data + [good, bad], count)
+        expect(count[:additions]).to eq 1
+        expect(count[:failures]).to eq 1
+        expect(count[:unchanged]).to eq 1
+        expect(vocab1.reload.combos_count).to eq 2
+        expect(vocab1.combos.count).to eq 2
+      end
+    end
+
     context "mixed data" do
       it "1" do
         data = vocab1.combo_data + vocab2.combo_data

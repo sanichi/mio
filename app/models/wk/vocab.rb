@@ -409,7 +409,8 @@ module Wk
         end
 
         document = Nokogiri::HTML(response.body)
-        sentenses = document.css("div.context-sentences")
+        # Only "Patterns of Use", not "Context Sentences" or the page's hidden template, which share the same class.
+        sentenses = document.css("section[data-name='patternsOfUse'] div.context-sentences")
         data = []
         sentenses.each do |sentence| 
           ja = sentence.css("p.wk-text[lang='ja']")&.first&.text
@@ -447,6 +448,7 @@ module Wk
       puts "additions....... #{count[:additions]}"
       puts "deletions....... #{count[:deletions]}"
       puts "unchanged....... #{count[:unchanged]}"
+      puts "failures........ #{count[:failures]}"
       puts "bad responses... #{baddies.size} #{baddies.join('|')}"
       puts "error........... #{error}" if error
     end
@@ -460,8 +462,7 @@ module Wk
 
       # If no existing combos then create some with the data.
       if combos_count == 0
-        data.each { |ja, en| combos.create(ja: ja, en: en) }
-        count[:additions] += combos_count
+        data.each { |ja, en| add_combo(ja, en, count) }
         return
       end
 
@@ -480,8 +481,7 @@ module Wk
       old = combo_data
       data.each do |datum|
         if old.exclude?(datum)
-          combos.create(ja: datum.first, en: datum.last)
-          count[:additions] += 1
+          add_combo(datum.first, datum.last, count)
         end
       end
     end
@@ -491,6 +491,11 @@ module Wk
     end
 
     private
+
+    def add_combo(ja, en, count)
+      combo = combos.create(ja: ja, en: en)
+      count[combo.persisted? ? :additions : :failures] += 1
+    end
 
     def clean_up
       self.notes = nil unless notes.present?
