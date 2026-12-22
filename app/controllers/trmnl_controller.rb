@@ -13,10 +13,7 @@ class TrmnlController < ApplicationController
     render json: { kanas: Wk::Kana::FAVOURITES.keys.shuffle }
   end
 
-  def starling
-    render json: { starling: { current: Starling.current, savings: Starling.savings } }
-  end
-
+  # Not used by trmnl anymore but still used by shortcut.
   def petrol
     stations = Pp::Station.by_price.limit(4).select { |s| s.latest_price.present? }
     if stations.empty?
@@ -36,10 +33,6 @@ class TrmnlController < ApplicationController
         end
       }
     end
-  end
-
-  def premier
-    # Rendered by app/views/trmnl/premier.json.jbuilder
   end
 
   private
